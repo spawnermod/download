@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spawner Securer Plus | The Ultimate Ghost Mod</title>
+    <style>
+        :root {
+            --stone: #1e1e1e;
+            --moss: #4a5d23;
+            --exp-glow: #99ad24;
+            --skeleton-white: #d1d1d1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--stone);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(153, 173, 36, 0.15) 0%, transparent 70%),
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--skeleton-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(30, 30, 30, 0.9);
+            padding: 3rem;
+            border: 2px solid var(--moss);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), 0 0 15px var(--exp-glow);
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--exp-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-style: italic;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            text-align: left;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--moss);
+            padding-left: 1rem;
+        }
+
+        .download-btn {
+            background-color: var(--moss);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0 #2d3815;
+        }
+
+        .download-btn:hover {
+            background-color: var(--exp-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #6e7d1a;
+        }
+
+        .download-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6e7d1a;
+        }
+
+        .spawner-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px var(--exp-glow));
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- SVG Icon representing a Spawner/Cage -->
+    <svg class="spawner-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 3H3V21H21V3Z" stroke="#99ad24" stroke-width="2"/>
+        <path d="M3 8H21M3 13H21M3 18H21M8 3V21M13 3V21M18 3V21" stroke="#4a5d23" stroke-width="1"/>
+        <circle cx="12" cy="12" r="3" fill="#99ad24" opacity="0.6"/>
+    </svg>
+
+    <h1>Spawner Securer</h1>
+    <p>Detect. Collect. Disconnect.</p>
+
+    <div class="features">
+        • <strong>Player Radar:</strong> Instant detection of nearby threats.<br>
+        • <strong>Auto-Harvest:</strong> Snags spawners before they can react.<br>
+        • <strong>Panic Exit:</strong> Force-disconnects to secure the loot.
+    </div>
+
+    <button class="download-btn" onclick="downloadMod()">Download .JAR</button>
+</div>
+
+<script>
+    function downloadMod() {
+        // This is the data you provided
+        const modData = `PASTE_YOUR_RAW_SOURCE_HERE`;
+
+        const blob = new Blob([modData], { type: 'application/java-archive' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'spawnersecurerplus.jar';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        alert('Mod download started. Secure the loot!');
+    }
+</script>
+
+</body>
+</html>
