@@ -3,136 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spawner Securer Plus | The Ultimate Ghost Mod</title>
+    <title>Spawner Securer Plus | Stealth Extraction</title>
     <style>
         :root {
-            --stone: #1e1e1e;
-            --moss: #4a5d23;
-            --exp-glow: #99ad24;
-            --skeleton-white: #d1d1d1;
+            --stone: #1a1a1a;
+            --moss: #3e4c1d;
+            --exp-glow: #a8bc2b;
+            --skeleton: #ececec;
+            --alert-red: #8b0000;
         }
 
         body {
             margin: 0;
-            padding: 0;
             background-color: var(--stone);
+            /* Dungeon-style background effect */
             background-image: 
-                radial-gradient(circle at 50% 50%, rgba(153, 173, 36, 0.15) 0%, transparent 70%),
-                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-                url('https://www.transparenttextures.com/patterns/dark-matter.png');
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--skeleton-white);
+                linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+                url('https://www.transparenttextures.com/patterns/criss-cross.png');
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--skeleton);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+        }
+
+        .spawner-card {
+            background: #252525;
+            border: 2px solid var(--moss);
+            padding: 40px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 15px var(--exp-glow);
+            position: relative;
             overflow: hidden;
         }
 
-        .container {
-            text-align: center;
-            background: rgba(30, 30, 30, 0.9);
-            padding: 3rem;
-            border: 2px solid var(--moss);
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), 0 0 15px var(--exp-glow);
-            max-width: 500px;
+        /* The "Glow" from the spawner inside */
+        .spawner-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(168, 188, 43, 0.1) 0%, transparent 60%);
+            pointer-events: none;
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
             color: var(--exp-glow);
+            letter-spacing: 4px;
+            margin-bottom: 5px;
             text-transform: uppercase;
-            letter-spacing: 2px;
         }
 
-        p {
-            font-style: italic;
-            color: #888;
-            margin-bottom: 2rem;
+        .version {
+            font-size: 0.8rem;
+            color: var(--moss);
+            margin-bottom: 30px;
+            display: block;
         }
 
-        .features {
+        .status-box {
+            background: #111;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid var(--alert-red);
             text-align: left;
-            margin: 1.5rem 0;
             font-size: 0.9rem;
-            border-left: 3px solid var(--moss);
-            padding-left: 1rem;
         }
+
+        .status-line {
+            display: block;
+            margin: 5px 0;
+        }
+
+        .status-line b { color: var(--exp-glow); }
 
         .download-btn {
-            background-color: var(--moss);
+            display: inline-block;
+            background: var(--moss);
             color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            font-size: 1.2rem;
+            padding: 15px 40px;
+            text-decoration: none;
             font-weight: bold;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 1px solid var(--exp-glow);
+            transition: 0.3s;
+            margin-top: 20px;
             text-transform: uppercase;
-            box-shadow: 0 4px 0 #2d3815;
         }
 
         .download-btn:hover {
-            background-color: var(--exp-glow);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #6e7d1a;
+            background: var(--exp-glow);
+            color: var(--stone);
+            box-shadow: 0 0 20px var(--exp-glow);
         }
 
-        .download-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #6e7d1a;
-        }
-
-        .spawner-icon {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 1rem;
-            filter: drop-shadow(0 0 10px var(--exp-glow));
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            opacity: 0.5;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- SVG Icon representing a Spawner/Cage -->
-    <svg class="spawner-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M21 3H3V21H21V3Z" stroke="#99ad24" stroke-width="2"/>
-        <path d="M3 8H21M3 13H21M3 18H21M8 3V21M13 3V21M18 3V21" stroke="#4a5d23" stroke-width="1"/>
-        <circle cx="12" cy="12" r="3" fill="#99ad24" opacity="0.6"/>
-    </svg>
+<div class="spawner-card">
+    <h1>Spawner Securer+</h1>
+    <span class="version">v1.0.0 | spawnersecurerplus.jar</span>
 
-    <h1>Spawner Securer</h1>
-    <p>Detect. Collect. Disconnect.</p>
-
-    <div class="features">
-        • <strong>Player Radar:</strong> Instant detection of nearby threats.<br>
-        • <strong>Auto-Harvest:</strong> Snags spawners before they can react.<br>
-        • <strong>Panic Exit:</strong> Force-disconnects to secure the loot.
+    <div class="status-box">
+        <span class="status-line">MOD_STATUS: <b>READY</b></span>
+        <span class="status-line">DETECTION: <b>ACTIVE</b></span>
+        <span class="status-line">TARGET: <b>SKELETON_SPAWNER</b></span>
     </div>
 
-    <button class="download-btn" onclick="downloadMod()">Download .JAR</button>
+    <p>Automated extraction protocol for high-value block assets.</p>
+
+    <a href="https://www.dropbox.com/scl/fi/p9mgyfyr1p9ogf84wdpnh/spawnersecurerplus.jar?rlkey=ugj9g416tjbwyuti122ohl3uq&st=gikm9nvv&dl=1" 
+       class="download-btn">
+        Initialize Download
+    </a>
+
+    <div class="footer-note">
+        Mod utilizes Detached.class for rapid server exit.<br>
+        Extraction verified via SpawnerSecurerPlusClient.
+    </div>
 </div>
-
-<script>
-    function downloadMod() {
-        // This is the data you provided
-        const modData = `PASTE_YOUR_RAW_SOURCE_HERE`;
-
-        const blob = new Blob([modData], { type: 'application/java-archive' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = url;
-        a.download = 'spawnersecurerplus.jar';
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        alert('Mod download started. Secure the loot!');
-    }
-</script>
 
 </body>
 </html>
